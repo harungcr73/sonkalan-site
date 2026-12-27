@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Son Kalan | 1'e 5, karanlıkta, kulağınla</title>
+<meta name="description" content="Takımın düştü, bomba sayıyor, içeride 5 düşman var. Son Kalan, düşmanı görmeden önce ayak sesini duyduğun 1'e 5 aksiyon oyunu. Üç turunu tarayıcıda hemen oyna.">
+<meta name="theme-color" content="#070a12">
+<link rel="canonical" href="https://sonkalan.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Son Kalan: 1'e 5 Ses Oyunu">
+<meta property="og:description" content="Takımın düştü, bomba sayıyor. Duy, bekle, vur. Üç turunu sitede oynayabilirsin.">
+<meta property="og:image" content="https://sonkalan.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:url" content="https://sonkalan.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/saira-stencil-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Son Kalan","alternateName":["Son Kalan: 1'e 5 Ses Oyunu","Son Kalan: 1v5 Sound Shooter"],"description":"Karanlıkta düşmanı görmeden önce ayak sesini duyduğun, bombanın bibiyle koştuğun üstten bakışlı 1'e 5 aksiyon oyunu.","genre":["Action","Shooter","Stealth"],"gamePlatform":["iOS","Android"],"applicationCategory":"Game","playMode":"SinglePlayer","typicalAgeRange":"13-","inLanguage":["tr","en","es","pt","fr","de","ru","ar","hi","id","zh","ja"],"image":"https://sonkalan.vercel.app/assets/img/og.jpg","url":"https://sonkalan.vercel.app/","author":{"@type":"Organization","name":"CyberWeb Studio"},"publisher":{"@type":"Organization","name":"CyberWeb Studio"}}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="40" height="40">Son Kalan</a>
+  <nav class="nav-links" aria-label="Bölümler">
+    <a href="#sesler" data-en="Sounds">Sesler</a><a href="#bip" data-en="The beep">Bip</a><a href="#video" data-en="Trailer">Fragman</a><a href="#oyun" data-en="The game">Oyun</a>
+  </nav>
+  <button class="chip" id="sessiz" type="button" aria-pressed="false" data-en="Mute">Sesi kapat</button>
+  <button class="chip" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b>/EN</button>
+</header>
+<main>
+<section class="hero" id="top" aria-labelledby="t-hero">
+  <div class="soz">
+    <h1 id="t-hero" data-en="Your team is down. You can only listen.">Takımın düştü. Artık yalnız kulağın var.</h1>
+    <p class="lead" data-en="The bomb is ticking and it's dark inside. You hear enemies before you see them, and they hear you. Clear a round right here.">Bomba sayıyor, içerisi karanlık. Düşmanı görmeden önce duyarsın, o da seni duyar. Bir turu hemen burada al.</p>
+    <dl class="tuslar">
+      <div class="fare"><dt>WASD</dt><dd data-en="run, with Shift to sneak">koş, Shift ile sessiz yürü</dd></div>
+      <div class="fare"><dt data-en="Click">Tıkla</dt><dd data-en="shoot where you heard it">duyduğun yere ateş et</dd></div>
+      <div class="fare"><dt>1 2 3</dt><dd data-en="pick an item, click to throw">eşya seç, tıklayıp at</dd></div>
+      <div class="dokun"><dt data-en="Drag">Sürükle</dt><dd data-en="a little to sneak, far to run">az çekersen yürür, çok çekersen koşar</dd></div>
+      <div class="dokun"><dt data-en="Tap">Dokun</dt><dd data-en="shoot where you heard it">duyduğun yere ateş et</dd></div>
+      <div><dt data-en="The bomb">Bomba</dt><dd data-en="stand still on it for 5 seconds">üstünde 5 saniye kıpırdamadan dur</dd></div>
+    </dl>
+  </div>
+  <div class="sahne" id="sahne" data-st="menu">
+    <canvas id="harita" tabindex="-1" role="img" aria-label="Oyun alanı: karanlık bina planı, sesler ışık halkası olarak yayılıyor"></canvas>
+    <div class="gosterge" id="gosterge" hidden><b id="sayac">0:39</b></div>
+    <div class="cephane" id="cephane" role="img" hidden><span id="kisi"></span><span id="mermi"></span></div>
+    <div class="esya" id="esya" hidden>
+      <button type="button" data-it="decoy" data-en="Decoy step">Sahte adım</button><button type="button" data-it="smoke" data-en="Sound smoke">Ses sisi</button><button type="button" data-it="flash" data-en="Flash">Flaş</button>
+    </div>
+    <div class="panel" id="giris"><button class="btn" id="basla" type="button" data-en="Go in">İçeri gir</button><p data-en="Put your headphones on.">Kulaklığını tak.</p></div>
+    <div class="panel" id="bitti" role="status" hidden><h2 id="bitti-t"></h2><p id="bitti-p"></p><button class="btn" id="sonra" type="button"></button></div>
+  </div>
+</section>
+
+<section class="sesler" id="sesler" aria-labelledby="t-ses">
+  <div class="wrap">
+    <h2 id="t-ses" data-en="Know them by their sound">Onları sesinden tanı</h2>
+    <p class="lead" data-en="In the game they stay dark until they make a noise. Touch one to hear it.">Oyunda ses çıkarana kadar karanlıkta kalırlar. Dokun, duy.</p>
+  </div>
+  <div class="dortlu" id="dortlu"></div>
+</section>
+
+<section class="bip" id="bip" aria-labelledby="t-bip">
+  <div class="wrap">
+    <h2 id="t-bip" data-en="Run on the beep">Bip çalınca koş</h2>
+    <p class="lead" data-en="Each beep covers your footsteps for a moment. Hold the button while the corridor is red, let go before it fades.">Bomba her bipte adımını kısa bir an örter. Koridor kızarınca düğmeyi basılı tut, sönmeden bırak.</p>
+    <div class="koridor" id="koridor"><img id="kosan" src="assets/img/kiyafet_0.webp" alt="" width="84" height="84"><i class="bitis"></i></div>
+    <div class="row"><button class="btn red" id="kos" type="button" data-en="Hold to run">Basılı tut, koş</button><p id="bip-s" role="status"></p></div>
+  </div>
+</section>
+
+<section class="wrap esyalar" aria-label="Eşyalar">
+  <div style="--c:#b380ff"><h3 data-en="Decoy step">Sahte adım</h3><p data-en="Footsteps where you throw it. They go and look, you go the other way.">Attığın yerde ayak sesi çıkarır. Onlar bakmaya gider, sen öbür yandan.</p></div>
+  <div style="--c:#9fd8ff"><h3 data-en="Sound smoke">Ses sisi</h3><p data-en="Nobody hears your steps inside it.">İçindeyken adımların duyulmaz.</p></div>
+  <div style="--c:#fff6c2"><h3 data-en="Flash">Flaş</h3><p data-en="Whoever sees it is deaf and visible for three seconds.">Gören herkes üç saniye sağır ve görünür olur.</p></div>
+</section>
+
+<section class="video" id="video" aria-labelledby="t-video">
+  <div class="wrap">
+    <div>
+      <h2 id="t-video" data-en="Forty seconds inside">İçeride kırk saniye</h2>
+      <p class="lead" data-en="A round takes less than a minute. You have few bullets and every shot tells them where you are. The trailer is in Turkish.">Bir tur bir dakikadan kısa. Kurşunun az, her atış da yerini belli eder.</p>
+      <p class="yas" data-en="Contains shooting and blood. For ages 13 and over.">Silahlı çatışma ve kan içerir. 13 yaş ve üzeri içindir.</p>
+    </div>
+    <video controls playsinline preload="none" poster="assets/img/poster.webp" width="720" height="1280" src="assets/tanitim.mp4" aria-label="Son Kalan fragmanı"></video>
+  </div>
+</section>
+
+<section class="oyun" id="oyun" aria-labelledby="t-oyun">
+  <div class="wrap">
+    <h2 id="t-oyun" data-en="One more round">Bir tur daha</h2>
+    <div class="uc">
+      <figure><img data-shot="3" alt="" width="720" height="1280" loading="lazy"><figcaption><h3 data-en="Slow-motion replay">Ağır çekim tekrar</h3><p data-en="Watch how you won, or who heard you and where.">Turu nasıl aldığını ya da seni kimin, nerede duyduğunu izle.</p></figcaption></figure>
+      <figure><img data-shot="4" alt="" width="720" height="1280" loading="lazy"><figcaption><h3 data-en="Daily round">Günün turu</h3><p data-en="The same round for everyone, three tries, one streak to protect.">Herkese aynı tur, üç hak ve bozmak istemeyeceğin bir seri.</p></figcaption></figure>
+      <figure><img data-shot="5" alt="" width="720" height="1280" loading="lazy"><figcaption><h3 data-en="Challenge a friend">Arkadaşına meydan oku</h3><p data-en="Send a 12-letter code and they play the very same round.">12 harflik kodu yolla, birebir aynı turu oynasın.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="kiyafet" aria-labelledby="t-kiy">
+  <div class="wrap"><h2 id="t-kiy" data-en="Eight outfits, no extra power">Sekiz kıyafet, sıfır avantaj</h2><p class="lead" data-en="All of them unlock by playing. Eleven ranks, from Rookie to Legend.">Hepsi oynayarak açılır. Çaylaktan Efsaneye on bir rütbe var.</p></div>
+  <ul class="sira" id="sira" tabindex="0" aria-label="Kıyafetler"></ul>
+</section>
+
+<section class="son" id="indir" aria-labelledby="t-son">
+  <div class="wrap">
+    <h2 id="t-son" data-en="Coming soon to your phone">Yakında telefonunda</h2>
+    <p class="lead" data-en="Son Kalan is in App Store review and in closed testing on Google Play. It will be free, in 12 languages.">Son Kalan App Store incelemesinde, Google Play'de kapalı testte. Ücretsiz olacak, 12 dilde oynanacak.</p>
+    <a class="btn" href="#top" data-en="Go back in">İçeri dön</a>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü"><a href="destek/" data-en="Support">Destek</a><a href="gizlilik/" data-en="Privacy">Gizlilik</a></nav></div></footer>
+<script src="js/game.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
